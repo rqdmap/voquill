@@ -39,4 +39,20 @@ describe("countWords", () => {
     expect(countWords(twoHundredChars)).toBe(2);
     expect(countWords("Short " + twoHundredChars)).toBe(3);
   });
+
+  it("should count Chinese Han characters individually", () => {
+    expect(countWords("你好世界")).toBe(4);
+  });
+
+  it("should ignore Chinese punctuation when counting Han characters", () => {
+    expect(countWords("你好，世界！")).toBe(4);
+  });
+
+  it("should count mixed Chinese and English without requiring spaces", () => {
+    expect(countWords("今天meeting很多")).toBe(5);
+  });
+
+  it("should count mixed Chinese and numbers as separate units", () => {
+    expect(countWords("版本v2已发布")).toBe(6);
+  });
 });
